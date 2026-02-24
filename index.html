@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HARMONIX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hud">
+        <div class="hud-left">
+            <div class="resonance-container">
+                <span class="resonance-label">РЕЗОНАНС</span>
+                <div class="resonance-bar">
+                    <div class="resonance-fill" id="resonanceFill"></div>
+                </div>
+            </div>
+            <div class="score-container">
+                <span class="score-label">СЧЕТ</span>
+                <span class="score-value" id="scoreDisplay">0</span>
+            </div>
+        </div>
+        
+        <div class="hud-center">
+            <div class="level-badge" id="levelBadge">УРОВЕНЬ 1</div>
+            <div class="combo-counter" id="comboCounter">x1</div>
+        </div>
+        
+        <div class="hud-right">
+            <div class="dimension-indicator" id="dimensionIndicator">
+                <span class="dimension-icon">🌀</span>
+                <span class="dimension-text">ИЗМЕРЕНИЕ I</span>
+            </div>
+            <button class="help-button" id="helpButton">?</button>
+        </div>
+    </div>
+    
+    <!-- Модальное окно с правилами -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            
+            <h1 class="modal-title">🎮 КАК ИГРАТЬ В HARMONIX</h1>
+            
+            <div class="modal-section">
+                <h2>⚡ ОСНОВНАЯ МЕХАНИКА</h2>
+                <p>Вы управляете <span class="highlight quantum">квантовым ядром</span> с помощью мыши. Ваша задача — собирать частицы и поддерживать резонанс.</p>
+            </div>
+            
+            <div class="modal-section">
+                <h2>🔵 ТИПЫ ЧАСТИЦ</h2>
+                <div class="particle-types">
+                    <div class="type-card quantum">
+                        <div class="type-icon">🟢</div>
+                        <div class="type-info">
+                            <h3>КВАНТЫ</h3>
+                            <p>Зеленые частицы — притягиваются к курсору</p>
+                            <ul>
+                                <li>➕ +10 очков</li>
+                                <li>📈 +2 резонанса</li>
+                                <li>✨ Увеличивают комбо</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="type-card distortion">
+                        <div class="type-icon">🔴</div>
+                        <div class="type-info">
+                            <h3>ВОЗМУЩЕНИЯ</h3>
+                            <p>Красные частицы — отталкиваются от курсора</p>
+                            <ul>
+                                <li>➖ -15 очков</li>
+                                <li>📉 -5 резонанса</li>
+                                <li>⚠️ Сбрасывают комбо</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="type-card harmonizer">
+                        <div class="type-icon">🟡</div>
+                        <div class="type-info">
+                            <h3>ГАРМОНИЗАТОРЫ</h3>
+                            <p>Золотые частицы — особые, меняют реальность</p>
+                            <ul>
+                                <li>💰 +50 очков × комбо</li>
+                                <li>🌈 +10 резонанса</li>
+                                <li>🌀 Меняют измерение</li>
+                                <li>✨ Создают взрыв частиц</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h2>🌀 СИСТЕМА ИЗМЕРЕНИЙ</h2>
+                <p>При сборе гармонизатора вы переходите в новое измерение. Всего 5 измерений:</p>
+                <div class="dimension-grid">
+                    <div class="dimension-item">I ×1</div>
+                    <div class="dimension-item">II ×1.5</div>
+                    <div class="dimension-item">III ×2</div>
+                    <div class="dimension-item">IV ×2.5</div>
+                    <div class="dimension-item">V ×3</div>
+                </div>
+                <p>Чем выше измерение, тем больше множитель очков!</p>
+            </div>
+            
+            <div class="modal-section">
+                <h2>🔥 КОМБО-СИСТЕМА</h2>
+                <p>Собирайте кванты подряд, чтобы увеличить комбо:</p>
+                <ul>
+                    <li><span class="highlight">x1 → x2</span> : +20% к очкам</li>
+                    <li><span class="highlight">x3 → x5</span> : +50% к очкам</li>
+                    <li><span class="highlight">x6 → x10</span> : +100% к очкам</li>
+                    <li><span class="highlight">x10+</span> : золотое свечение и макс множитель</li>
+                </ul>
+                <p class="warning">⚠️ Возмущение сбрасывает комбо до x1</p>
+            </div>
+            
+            <div class="modal-section">
+                <h2>📊 РЕЗОНАНС</h2>
+                <p>Шкала резонанса показывает вашу синхронизацию с полем:</p>
+                <ul>
+                    <li><span class="highlight">0-30%</span> : красная зона (опасность)</li>
+                    <li><span class="highlight">31-70%</span> : зеленая зона (норма)</li>
+                    <li><span class="highlight">71-100%</span> : синяя зона (сила)</li>
+                </ul>
+                <p>Резонанс влияет на радиус притяжения курсора!</p>
+            </div>
+            
+            <div class="modal-section">
+                <h2>📈 ПРОГРЕССИЯ</h2>
+                <ul>
+                    <li><span class="highlight">1000 очков</span> - Уровень 2</li>
+                    <li><span class="highlight">2000 очков</span> - Уровень 3</li>
+                    <li><span class="highlight">4000 очков</span> - Уровень 4</li>
+                    <li><span class="highlight">8000 очков</span> - Уровень 5</li>
+                </ul>
+                <p>С каждым уровнем частиц становится больше, а игра сложнее!</p>
+            </div>
+            
+            <div class="modal-section">
+                <h2>🎯 СОВЕТЫ</h2>
+                <ul class="tips">
+                    <li>💫 Старайтесь собирать кванты подряд для высокого комбо</li>
+                    <li>🎯 Избегайте красных частиц - они сбрасывают прогресс</li>
+                    <li>🌟 Охотитесь за золотыми гармонизаторами</li>
+                    <li>⚡ Следите за шкалой резонанса</li>
+                    <li>🌀 Используйте измерения для максимальных очков</li>
+                </ul>
+            </div>
+            
+            <div class="modal-footer">
+                <p>Создано с душой</p>
+                <p class="quote">"Гармония — это ключ к бесконечности"</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="message-center" id="messageCenter"></div>
+    
+    <canvas id="gameCanvas"></canvas>
+    
+    <div class="progress-bar-container">
+        <div class="progress-label">ДО СЛЕДУЮЩЕГО УРОВНЯ</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+    
+    <div class="legend">
+        <div class="legend-item quantum">
+            <span class="dot"></span>
+            <span>КВАНТЫ +10</span>
+        </div>
+        <div class="legend-item distortion">
+            <span class="dot"></span>
+            <span>ВОЗМУЩЕНИЯ -15</span>
+        </div>
+        <div class="legend-item harmonizer">
+            <span class="dot"></span>
+            <span>ГАРМОНИЗАТОРЫ x2</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
